@@ -21,7 +21,7 @@
 #' @param return Logical; if TRUE, saves matrix in Results/ folder. Default is TRUE.
 #' @param file.name Optional character suffix used when writing the TF activity matrix to disk.
 #'
-#' @return A data frame of inferred and scaled TF activity scores, with samples as rows and TFs as columns.
+#' @return A data frame of inferred TF activity scores, with samples as rows and TFs as columns.
 #'
 #' @references
 #'
