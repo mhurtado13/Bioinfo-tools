@@ -11,7 +11,9 @@ compute.pca.analysis(
   center = TRUE,
   scale = TRUE,
   file.name = NULL,
-  return = TRUE
+  return = TRUE,
+  clinical_vars = NULL,
+  n_pcs = 10
 )
 }
 \arguments{
@@ -31,6 +33,13 @@ samples in the PCA plot. Ignored if \code{coldata} is \code{NULL}.}
 \item{file.name}{Optional character suffix used when saving the PCA plot to \code{Results/}.}
 
 \item{return}{Logical. If TRUE (default), saves the PCA plot as a PDF in \code{Results/}.}
+
+\item{clinical_vars}{Optional character vector of columns of \code{coldata}. If given, the first \code{n_pcs} PCs
+are correlated (Spearman) with each of them and shown as a heatmap. Numeric columns are used as they are;
+categorical columns (character, factor, logical) are turned into one 0/1 column per level (level vs. the
+rest; with two levels, only the second level). Samples with a missing value are left out of that test.}
+
+\item{n_pcs}{Integer. Number of PCs in the heatmap (default 10, or fewer if the PCA has fewer).}
 }
 \value{
 A list with:
@@ -39,6 +48,12 @@ A list with:
 \item{coords}{A data frame with the PC1/PC2 coordinates, \code{Sample}, and \code{Group} columns.}
 \item{var_explained}{Percentage of variance explained by PC1 and PC2.}
 \item{plot}{The \code{ggplot2} PCA scatter plot object.}
+\item{pc_correlation}{Only with \code{clinical_vars}: a data frame with one row per PC and clinical variable
+(\code{PC}, \code{Variable}, \code{rho}, \code{pvalue}, \code{padj} (Benjamini-Hochberg over all the
+tests), \code{n} (samples used)).}
+\item{heatmap}{Only with \code{clinical_vars}: the \code{ggplot2} heatmap of the correlations (stars:
+* padj < 0.05, ** < 0.01, *** < 0.001), saved as \code{Results/PCA_heatmap_<file.name>.pdf} if
+\code{return = TRUE}.}
 }
 }
 \description{
