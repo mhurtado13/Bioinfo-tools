@@ -34,10 +34,12 @@ samples in the PCA plot. Ignored if \code{coldata} is \code{NULL}.}
 
 \item{return}{Logical. If TRUE (default), saves the PCA plot as a PDF in \code{Results/}.}
 
-\item{clinical_vars}{Optional character vector of columns of \code{coldata}. If given, the first \code{n_pcs} PCs
-are correlated (Spearman) with each of them and shown as a heatmap. Numeric columns are used as they are;
-categorical columns (character, factor, logical) are turned into one 0/1 column per level (level vs. the
-rest; with two levels, only the second level). Samples with a missing value are left out of that test.}
+\item{clinical_vars}{Optional character vector of columns of \code{coldata}. If given, each of the first
+\code{n_pcs} PCs is regressed on each of them (\code{lm(PC ~ variable)}, one variable at a time) and the
+R2 (fraction of the variation of the PC explained by the variable) is shown as a heatmap. Numeric columns are
+used as they are (linear fit); categorical columns (character, factor, logical) as a factor, so a variable
+with several levels gives one R2. P-values are from the F-test of the fit. Samples with a missing value are
+left out of that fit.}
 
 \item{n_pcs}{Integer. Number of PCs in the heatmap (default 10, or fewer if the PCA has fewer).}
 }
@@ -48,10 +50,11 @@ A list with:
 \item{coords}{A data frame with the PC1/PC2 coordinates, \code{Sample}, and \code{Group} columns.}
 \item{var_explained}{Percentage of variance explained by PC1 and PC2.}
 \item{plot}{The \code{ggplot2} PCA scatter plot object.}
-\item{pc_correlation}{Only with \code{clinical_vars}: a data frame with one row per PC and clinical variable
-(\code{PC}, \code{Variable}, \code{rho}, \code{pvalue}, \code{padj} (Benjamini-Hochberg over all the
-tests), \code{n} (samples used)).}
-\item{heatmap}{Only with \code{clinical_vars}: the \code{ggplot2} heatmap of the correlations (stars:
+\item{pc_association}{Only with \code{clinical_vars}: a data frame with one row per PC and clinical variable
+(\code{PC}, \code{PC_variance} (\\% of the total variance explained by the PC), \code{Variable}, \code{R2},
+\code{R2_total} (\code{R2 * PC_variance}: \\% of the total variance explained by the variable through that
+PC), \code{pvalue}, \code{padj} (Benjamini-Hochberg over all the tests), \code{n} (samples used)).}
+\item{heatmap}{Only with \code{clinical_vars}: the \code{ggplot2} heatmap of the R2 (stars:
 * padj < 0.05, ** < 0.01, *** < 0.001), saved as \code{Results/PCA_heatmap_<file.name>.pdf} if
 \code{return = TRUE}.}
 }
