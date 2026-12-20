@@ -24,7 +24,8 @@ all-NA columns are dropped automatically.}
 the row names of \code{data}. Used to color samples in the PCA plot.}
 
 \item{group_col}{Optional character. Column name in \code{coldata} used to color/group
-samples in the PCA plot. Ignored if \code{coldata} is \code{NULL}.}
+samples in the PCA plot. Ignored if \code{coldata} is \code{NULL}. Must be categorical: a numeric column
+with more than 10 distinct values (e.g. survival time) gives a warning and is not used to color the plot.}
 
 \item{center}{Logical. If TRUE (default), center features before PCA (see \code{stats::prcomp}).}
 

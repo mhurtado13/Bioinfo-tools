@@ -9,7 +9,8 @@
 #' @param coldata Optional data frame of sample-level annotations, with row names matching
 #'   the row names of \code{data}. Used to color samples in the PCA plot.
 #' @param group_col Optional character. Column name in \code{coldata} used to color/group
-#'   samples in the PCA plot. Ignored if \code{coldata} is \code{NULL}.
+#'   samples in the PCA plot. Ignored if \code{coldata} is \code{NULL}. Must be categorical: a numeric column
+#'   with more than 10 distinct values (e.g. survival time) gives a warning and is not used to color the plot.
 #' @param center Logical. If TRUE (default), center features before PCA (see \code{stats::prcomp}).
 #' @param scale Logical. If TRUE (default), scale features to unit variance before PCA.
 #' @param file.name Optional character suffix used when saving the PCA plot to \code{Results/}.
@@ -61,8 +62,17 @@ compute.pca.analysis <- function(data, coldata = NULL, group_col = NULL,
   if (!is.null(coldata) && !is.null(group_col)) {
     cdf <- as.data.frame(coldata, check.names = FALSE)
     idx <- match(pcs$Sample, rownames(cdf))
-    pcs$Group <- as.character(cdf[[group_col]][idx])
-    pcs$Group[is.na(pcs$Group)] <- "Unknown"
+    g <- cdf[[group_col]][idx]
+    # A continuous variable can't be used as groups: one colour per distinct value
+    if (is.numeric(g) && length(unique(g[!is.na(g)])) > 10) {
+      warning("`group_col` (", group_col, ") is continuous (more than 10 distinct values): ",
+              "it is not used to color the PCA.", call. = FALSE)
+      pcs$Group <- "Samples"
+      group_col <- NULL
+    } else {
+      pcs$Group <- as.character(g)
+      pcs$Group[is.na(pcs$Group)] <- "Unknown"
+    }
   } else {
     pcs$Group <- "Samples"
   }
