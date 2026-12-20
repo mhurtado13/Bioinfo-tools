@@ -1,6 +1,6 @@
 #' Compute Transcription Factor (TF) activity
 #'
-#' Infers transcription factor (TF) activity from a gene expression matrix using the VIPER algorithm (Alvarez et al., 2016). The function requires a TF-target gene regulatory network, which can be provided by the user or obtained from OmnipathR resources such as CollecTRI or Dorothea. ARACNE-inferred networks are also supported.
+#' Infers transcription factor (TF) activity from a gene expression matrix with decoupleR (Badia-i-Mompel et al., 2022), scoring each TF from the expression of its targets. By default it returns the decoupleR \code{"consensus"} score (an ensemble of MLM, ULM and normalized WSUM); any single decoupleR statistic, such as VIPER (Alvarez et al., 2016), can be selected through \code{statistic}. The function requires a TF-target gene regulatory network, which can be provided by the user or obtained from OmnipathR resources such as CollecTRI or Dorothea. ARACNE-inferred networks are also supported.
 #'
 #' @param RNA.counts A gene expression matrix with genes as rows and samples as columns. The matrix should be
 #'   log-normalized -- log2(TPM + pseudocount), log2CPM, etc. -- not raw or linear-scale TPM/counts (e.g. the
@@ -16,7 +16,7 @@
 #'   (an ensemble score across the top-performing methods: MLM, ULM, and normalized WSUM). Any single
 #'   underlying method can be requested instead: `"aucell"`, `"udt"`, `"mdt"`, `"wmean"`, `"ulm"`, `"mlm"`,
 #'   `"wsum"`, `"viper"`, `"gsva"`, `"ora"`, or `"fgsea"` (see \code{decoupleR::show_methods()}).
-#' @param cores Integer. Reserved for parallelizing VIPER inference; not currently used by this
+#' @param cores Integer. Reserved for parallelizing TF activity inference; not currently used by this
 #'   function. Default is 3.
 #' @param return Logical; if TRUE, saves matrix in Results/ folder. Default is TRUE.
 #' @param file.name Optional character suffix used when writing the TF activity matrix to disk.

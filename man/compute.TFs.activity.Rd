@@ -42,7 +42,7 @@ output of \code{compute.normalization(..., log = TRUE, zscore = FALSE)}).}
 underlying method can be requested instead: \code{"aucell"}, \code{"udt"}, \code{"mdt"}, \code{"wmean"}, \code{"ulm"}, \code{"mlm"},
 \code{"wsum"}, \code{"viper"}, \code{"gsva"}, \code{"ora"}, or \code{"fgsea"} (see \code{decoupleR::show_methods()}).}
 
-\item{cores}{Integer. Reserved for parallelizing VIPER inference; not currently used by this
+\item{cores}{Integer. Reserved for parallelizing TF activity inference; not currently used by this
 function. Default is 3.}
 
 \item{return}{Logical; if TRUE, saves matrix in Results/ folder. Default is TRUE.}
@@ -50,10 +50,10 @@ function. Default is 3.}
 \item{file.name}{Optional character suffix used when writing the TF activity matrix to disk.}
 }
 \value{
-A data frame of inferred and scaled TF activity scores, with samples as rows and TFs as columns.
+A data frame of inferred TF activity scores, with samples as rows and TFs as columns.
 }
 \description{
-Infers transcription factor (TF) activity from a gene expression matrix using the VIPER algorithm (Alvarez et al., 2016). The function requires a TF-target gene regulatory network, which can be provided by the user or obtained from OmnipathR resources such as CollecTRI or Dorothea. ARACNE-inferred networks are also supported.
+Infers transcription factor (TF) activity from a gene expression matrix with decoupleR (Badia-i-Mompel et al., 2022), scoring each TF from the expression of its targets. By default it returns the decoupleR \code{"consensus"} score (an ensemble of MLM, ULM and normalized WSUM); any single decoupleR statistic, such as VIPER (Alvarez et al., 2016), can be selected through \code{statistic}. The function requires a TF-target gene regulatory network, which can be provided by the user or obtained from OmnipathR resources such as CollecTRI or Dorothea. ARACNE-inferred networks are also supported.
 }
 \examples{
 \dontrun{
